@@ -85,7 +85,7 @@ function snapshot() {
 }
 
 async function main() {
-  vm.runInNewContext(html.match(/<script>([\s\S]*)<\/script>/)[1], sandbox);
+  vm.runInNewContext(html.slice(html.indexOf("<script>") + "<script>".length, html.lastIndexOf("</script>")), sandbox);
   await settle();
   var snapshots = [snapshot()];
   for (var step of scenario.steps || []) {
