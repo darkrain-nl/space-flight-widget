@@ -5,6 +5,16 @@ All notable changes to the Space Flight Widget will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.0] - 2026-12-21
+
+### Added
+- **Starship Catches**: A Starship flight that plans to return to its tower now gets its own countdown entries for the booster catch and the ship catch, each with a result badge (planned, awaiting result, caught, failed). They are sorted by time among the launches, so a launch between liftoff and the ship catch keeps its own place. Splashdowns get no entry.
+- **Catch Data Budget**: Landing data needs one extra request per refresh at most. It is only spent on a Starship within 48 hours, is cached separately, and is skipped when 4 or fewer calls remain.
+
+### Changed
+- **Automatic Focus**: The widget now follows whichever launch or catch is closest in time, and switches at the moment itself instead of at the next refresh. Something that just happened still stays up for at most 30 minutes, but gives way earlier when the next event is nearer. Previously only the first launch in the list was considered, so with a long flight at the front, later launches lost focus at liftoff.
+- **Home Button**: Returns to automatic focus instead of pinning the launch it lands on.
+
 ## [1.0.18] - 2026-07-27
 
 ### Fixed

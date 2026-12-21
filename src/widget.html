@@ -1,4 +1,4 @@
-<div id="space-countdown-widget" data-lang="en" data-version="1.0.18" style="font-family: 'Inter', system-ui, sans-serif; background: rgba(15, 17, 26, 0.95); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 16px; padding: clamp(0.75rem, 4%, 1.5rem); color: white; max-width: 700px; width: 100%; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3); box-sizing: border-box; margin: auto;">
+<div id="space-countdown-widget" data-lang="en" data-version="1.1.0" style="font-family: 'Inter', system-ui, sans-serif; background: rgba(15, 17, 26, 0.95); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 16px; padding: clamp(0.75rem, 4%, 1.5rem); color: white; max-width: 700px; width: 100%; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3); box-sizing: border-box; margin: auto;">
     <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem;">
         <div style="display: flex; align-items: center; gap: 1.5rem; flex: 1; min-width: 250px;">
             <img id="space-avatar" src="" style="display: none; width: 80px; height: 80px; border-radius: 50%; object-fit: cover; border: 2px solid rgba(255, 255, 255, 0.1); box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3); flex-shrink: 0;" alt="Rocket Thumbnail">
@@ -60,7 +60,7 @@
 
     <div id="space-attribution" style="margin-top: 1.5rem; font-size: 0.65rem; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 0.8rem;">
         <div id="space-meta-info" style="color: #94a3b8; text-align: left; font-family: inherit;">
-            <a id="space-version-link" href="https://darkrain-nl.github.io/space-flight-widget/" target="_blank" rel="noopener noreferrer" style="color: #94a3b8; text-decoration: none; transition: color 0.2s;">v1.0.18</a>
+            <a id="space-version-link" href="https://darkrain-nl.github.io/space-flight-widget/" target="_blank" rel="noopener noreferrer" style="color: #94a3b8; text-decoration: none; transition: color 0.2s;">v1.1.0</a>
             <span id="space-meta-text"></span>
         </div>
         <a id="space-attr-link" href="https://thespacedevs.com/" target="_blank" rel="noopener noreferrer" style="color: #94a3b8; text-decoration: none;">Data by The Space Devs</a>
@@ -73,6 +73,7 @@
             var THROTTLE_URL = API_BASE + '/api-throttle/';
             var CACHE_KEY = 'space_launch_cache';
             var THROTTLE_KEY = 'space_launch_throttle';
+            var CATCH_KEY = 'space_launch_catches';
             var scripts = document.getElementsByTagName('script');
             var currentScript = scripts[scripts.length - 1];
             var widgetEl = null;
@@ -98,12 +99,12 @@
                 : 7;
 
             var i18n = {
-                en: { loading: "Loading...", days: "DAYS", hours: "HOURS", mins: "MINS", secs: "SECS", upcoming: "Upcoming Launch", recent: "Recent Launch", statusReady: "Go for Launch", statusTbd: "To Be Determined", statusSuccess: "Launch Successful", statusTbc: "TBC", statusInFlight: "In Flight", statusUnknown: "Unknown Status", statusHold: "On Hold", statusFailure: "Launch Failure", statusPartialFailure: "Partial Failure", statusDeployed: "Payload Deployed", decadeOf: "Decade of {year}", noneScheduled: "No Launch Scheduled", checkLater: "Check back later", errorLoad: "Error loading data", errorTry: "Try again later", errorRateLimit: "Rate limit exceeded. We will try again later.", attribution: "Data by The Space Devs", weather: "Weather", holdReason: "Hold Reason: ", failReason: "Failure Reason: ", weatherConcern: "Weather Concern: ", metaUpdatedLessMin: "Updated <1m ago", metaUpdatedMin: "Updated {min}m ago", metaCalls: "{use}/{lim} calls", metaRefreshing: "Refreshing...", metaNextMin: "Next in {min}m", metaNextSoon: "Next: soon" },
-                fr: { loading: "Chargement...", days: "JOURS", hours: "HEURES", mins: "MIN", secs: "SEC", upcoming: "Lancement à venir", recent: "Lancement récent", statusReady: "Prêt pour le lancement", statusTbd: "À déterminer", statusSuccess: "Lancement réussi", statusTbc: "À confirmer", statusInFlight: "En vol", statusUnknown: "Statut inconnu", statusHold: "En attente", statusFailure: "Échec du lancement", statusPartialFailure: "Échec partiel", statusDeployed: "Charge utile déployée", decadeOf: "Décennie de {year}", noneScheduled: "Aucun lancement prévu", checkLater: "Revenez plus tard", errorLoad: "Erreur de chargement", errorTry: "Réessayez plus tard", errorRateLimit: "Limite de requêtes atteinte. Nous réessayerons plus tard.", attribution: "Données par The Space Devs", weather: "Météo", holdReason: "Motif d'attente : ", failReason: "Motif d'échec : ", weatherConcern: "Problème météo : ", metaUpdatedLessMin: "Mis à jour <1m", metaUpdatedMin: "Mis à jour il y a {min}m", metaCalls: "{use}/{lim} appels", metaRefreshing: "Mise à jour...", metaNextMin: "Suivant dans {min}m", metaNextSoon: "Suivant : bientôt" },
-                it: { loading: "Caricamento...", days: "GIORNI", hours: "ORE", mins: "MIN", secs: "SEC", upcoming: "Lancio imminente", recent: "Lancio recente", statusReady: "Pronto al lancio", statusTbd: "Da definire", statusSuccess: "Lancio ricevuto", statusTbc: "Da confermare", statusInFlight: "In volo", statusUnknown: "Stato sconosciuto", statusHold: "In attesa", statusFailure: "Lancio fallito", statusPartialFailure: "Fallimento parziale", statusDeployed: "Carico utile rilasciato", decadeOf: "Decennio del {year}", noneScheduled: "Nessun lancio programmato", checkLater: "Riprova più tardi", errorLoad: "Errore di caricamento", errorTry: "Riprova più tardi", errorRateLimit: "Limite di richieste superato. Riproveremo più tardi.", attribution: "Dati di The Space Devs", weather: "Meteo", holdReason: "Motivo attesa: ", failReason: "Motivo fallimento: ", weatherConcern: "Allerta meteo: ", metaUpdatedLessMin: "Aggiornato <1m fa", metaUpdatedMin: "Aggiornato {min}m fa", metaCalls: "{use}/{lim} chiamate", metaRefreshing: "Aggiornamento...", metaNextMin: "Prossimo in {min}m", metaNextSoon: "Prossimo: breve" },
-                de: { loading: "Laden...", days: "TAGE", hours: "STD", mins: "MIN", secs: "SEK", upcoming: "Bevorstehender Start", recent: "Kürzlicher Start", statusReady: "Bereit zum Start", statusTbd: "Noch zu bestimmen", statusSuccess: "Start erfolgreich", statusTbc: "Zu bestätigen", statusInFlight: "Im Flug", statusUnknown: "Unbekannter Status", statusHold: "Angehalten", statusFailure: "Start fehlgeschlagen", statusPartialFailure: "Teilweise fehlgeschlagen", statusDeployed: "Nutzlast ausgebracht", decadeOf: "Jahrzehnt ab {year}", noneScheduled: "Kein Start geplant", checkLater: "Schauen Sie später wieder vorbei", errorLoad: "Fehler beim Laden", errorTry: "Später erneut versuchen", errorRateLimit: "Ratenlimit überschritten. Wir versuchen es später erneut.", attribution: "Daten von The Space Devs", weather: "Wetter", holdReason: "Grund für Halten: ", failReason: "Grund für Fehlschlag: ", weatherConcern: "Wettersorge: ", metaUpdatedLessMin: "Aktualisiert <1m", metaUpdatedMin: "Vor {min}m aktualisiert", metaCalls: "{use}/{lim} Anfragen", metaRefreshing: "Aktualisieren...", metaNextMin: "Nächster in {min}m", metaNextSoon: "Nächster: gleich" },
-                es: { loading: "Cargando...", days: "DÍAS", hours: "HORAS", mins: "MIN", secs: "SEG", upcoming: "Próximo Lanzamiento", recent: "Lanzamiento reciente", statusReady: "Listo para el lanzamiento", statusTbd: "Por determinar", statusSuccess: "Lanzamiento exitoso", statusTbc: "Por confirmar", statusInFlight: "En vuelo", statusUnknown: "Estado desconocido", statusHold: "En espera", statusFailure: "Fallo del lanzamiento", statusPartialFailure: "Fallo parcial", statusDeployed: "Carga útil desplegada", decadeOf: "Década de {year}", noneScheduled: "Ningún lanzamiento programado", checkLater: "Vuelve más tarde", errorLoad: "Error al cargar los datos", errorTry: "Inténtalo de nuevo más tarde", errorRateLimit: "Límite de solicitudes excedido. Lo intentaremos de nuevo más tarde.", attribution: "Datos de The Space Devs", weather: "Clima", holdReason: "Razón de espera: ", failReason: "Razón de fallo: ", weatherConcern: "Alerta del clima: ", metaUpdatedLessMin: "Actualizado <1m", metaUpdatedMin: "Actualizado hace {min}m", metaCalls: "{use}/{lim} llamadas", metaRefreshing: "Actualizando...", metaNextMin: "Siguiente en {min}m", metaNextSoon: "Siguiente: pronto" },
-                nl: { loading: "Laden...", days: "DAGEN", hours: "UUR", mins: "MIN", secs: "SEC", upcoming: "Aankomende Lancering", recent: "Recente lancering", statusReady: "Klaar voor Lancering", statusTbd: "Nog te bepalen", statusSuccess: "Lancering Succesvol", statusTbc: "Nog te bevestigen", statusInFlight: "In de Vlucht", statusUnknown: "Onbekende Status", statusHold: "In de wacht", statusFailure: "Lancering Mislukt", statusPartialFailure: "Gedeeltelijk Mislukt", statusDeployed: "Lading Uitgezet", decadeOf: "Decennium van {year}", noneScheduled: "Geen Lancering Gepland", checkLater: "Kijk later nog eens", errorLoad: "Fout bij laden van gegevens", errorTry: "Probeer het later opnieuw", errorRateLimit: "Limiet overschreden. We proberen het later opnieuw.", attribution: "Gegevens via The Space Devs", weather: "Weer", holdReason: "Reden voor wacht: ", failReason: "Reden voor mislukking: ", weatherConcern: "Weerwaarschuwing: ", metaUpdatedLessMin: "Bijgewerkt <1m geleden", metaUpdatedMin: "Bijgewerkt {min}m geleden", metaCalls: "{use}/{lim} aanroepen", metaRefreshing: "Vernieuwen...", metaNextMin: "Volgende in {min}m", metaNextSoon: "Volgende: snel" }
+                en: { loading: "Loading...", days: "DAYS", hours: "HOURS", mins: "MINS", secs: "SECS", upcoming: "Upcoming Launch", recent: "Recent Launch", statusReady: "Go for Launch", statusTbd: "To Be Determined", statusSuccess: "Launch Successful", statusTbc: "TBC", statusInFlight: "In Flight", statusUnknown: "Unknown Status", statusHold: "On Hold", statusFailure: "Launch Failure", statusPartialFailure: "Partial Failure", statusDeployed: "Payload Deployed", decadeOf: "Decade of {year}", noneScheduled: "No Launch Scheduled", checkLater: "Check back later", errorLoad: "Error loading data", errorTry: "Try again later", errorRateLimit: "Rate limit exceeded. We will try again later.", attribution: "Data by The Space Devs", weather: "Weather", holdReason: "Hold Reason: ", failReason: "Failure Reason: ", weatherConcern: "Weather Concern: ", metaUpdatedLessMin: "Updated <1m ago", metaUpdatedMin: "Updated {min}m ago", metaCalls: "{use}/{lim} calls", metaRefreshing: "Refreshing...", metaNextMin: "Next in {min}m", metaNextSoon: "Next: soon", boosterCatch: "Booster Catch", shipCatch: "Ship Catch", catchPlanned: "Catch Planned", catchSuccess: "Caught", catchFailed: "Catch Failed", catchAwaiting: "Awaiting Catch Result" },
+                fr: { loading: "Chargement...", days: "JOURS", hours: "HEURES", mins: "MIN", secs: "SEC", upcoming: "Lancement à venir", recent: "Lancement récent", statusReady: "Prêt pour le lancement", statusTbd: "À déterminer", statusSuccess: "Lancement réussi", statusTbc: "À confirmer", statusInFlight: "En vol", statusUnknown: "Statut inconnu", statusHold: "En attente", statusFailure: "Échec du lancement", statusPartialFailure: "Échec partiel", statusDeployed: "Charge utile déployée", decadeOf: "Décennie de {year}", noneScheduled: "Aucun lancement prévu", checkLater: "Revenez plus tard", errorLoad: "Erreur de chargement", errorTry: "Réessayez plus tard", errorRateLimit: "Limite de requêtes atteinte. Nous réessayerons plus tard.", attribution: "Données par The Space Devs", weather: "Météo", holdReason: "Motif d'attente : ", failReason: "Motif d'échec : ", weatherConcern: "Problème météo : ", metaUpdatedLessMin: "Mis à jour <1m", metaUpdatedMin: "Mis à jour il y a {min}m", metaCalls: "{use}/{lim} appels", metaRefreshing: "Mise à jour...", metaNextMin: "Suivant dans {min}m", metaNextSoon: "Suivant : bientôt", boosterCatch: "Capture du booster", shipCatch: "Capture du vaisseau", catchPlanned: "Capture prévue", catchSuccess: "Capture réussie", catchFailed: "Capture échouée", catchAwaiting: "Résultat de la capture attendu" },
+                it: { loading: "Caricamento...", days: "GIORNI", hours: "ORE", mins: "MIN", secs: "SEC", upcoming: "Lancio imminente", recent: "Lancio recente", statusReady: "Pronto al lancio", statusTbd: "Da definire", statusSuccess: "Lancio ricevuto", statusTbc: "Da confermare", statusInFlight: "In volo", statusUnknown: "Stato sconosciuto", statusHold: "In attesa", statusFailure: "Lancio fallito", statusPartialFailure: "Fallimento parziale", statusDeployed: "Carico utile rilasciato", decadeOf: "Decennio del {year}", noneScheduled: "Nessun lancio programmato", checkLater: "Riprova più tardi", errorLoad: "Errore di caricamento", errorTry: "Riprova più tardi", errorRateLimit: "Limite di richieste superato. Riproveremo più tardi.", attribution: "Dati di The Space Devs", weather: "Meteo", holdReason: "Motivo attesa: ", failReason: "Motivo fallimento: ", weatherConcern: "Allerta meteo: ", metaUpdatedLessMin: "Aggiornato <1m fa", metaUpdatedMin: "Aggiornato {min}m fa", metaCalls: "{use}/{lim} chiamate", metaRefreshing: "Aggiornamento...", metaNextMin: "Prossimo in {min}m", metaNextSoon: "Prossimo: breve", boosterCatch: "Cattura del booster", shipCatch: "Cattura della navicella", catchPlanned: "Cattura prevista", catchSuccess: "Cattura riuscita", catchFailed: "Cattura fallita", catchAwaiting: "In attesa dell'esito della cattura" },
+                de: { loading: "Laden...", days: "TAGE", hours: "STD", mins: "MIN", secs: "SEK", upcoming: "Bevorstehender Start", recent: "Kürzlicher Start", statusReady: "Bereit zum Start", statusTbd: "Noch zu bestimmen", statusSuccess: "Start erfolgreich", statusTbc: "Zu bestätigen", statusInFlight: "Im Flug", statusUnknown: "Unbekannter Status", statusHold: "Angehalten", statusFailure: "Start fehlgeschlagen", statusPartialFailure: "Teilweise fehlgeschlagen", statusDeployed: "Nutzlast ausgebracht", decadeOf: "Jahrzehnt ab {year}", noneScheduled: "Kein Start geplant", checkLater: "Schauen Sie später wieder vorbei", errorLoad: "Fehler beim Laden", errorTry: "Später erneut versuchen", errorRateLimit: "Ratenlimit überschritten. Wir versuchen es später erneut.", attribution: "Daten von The Space Devs", weather: "Wetter", holdReason: "Grund für Halten: ", failReason: "Grund für Fehlschlag: ", weatherConcern: "Wettersorge: ", metaUpdatedLessMin: "Aktualisiert <1m", metaUpdatedMin: "Vor {min}m aktualisiert", metaCalls: "{use}/{lim} Anfragen", metaRefreshing: "Aktualisieren...", metaNextMin: "Nächster in {min}m", metaNextSoon: "Nächster: gleich", boosterCatch: "Booster-Fang", shipCatch: "Schiff-Fang", catchPlanned: "Fang geplant", catchSuccess: "Fang erfolgreich", catchFailed: "Fang fehlgeschlagen", catchAwaiting: "Ergebnis des Fangs ausstehend" },
+                es: { loading: "Cargando...", days: "DÍAS", hours: "HORAS", mins: "MIN", secs: "SEG", upcoming: "Próximo Lanzamiento", recent: "Lanzamiento reciente", statusReady: "Listo para el lanzamiento", statusTbd: "Por determinar", statusSuccess: "Lanzamiento exitoso", statusTbc: "Por confirmar", statusInFlight: "En vuelo", statusUnknown: "Estado desconocido", statusHold: "En espera", statusFailure: "Fallo del lanzamiento", statusPartialFailure: "Fallo parcial", statusDeployed: "Carga útil desplegada", decadeOf: "Década de {year}", noneScheduled: "Ningún lanzamiento programado", checkLater: "Vuelve más tarde", errorLoad: "Error al cargar los datos", errorTry: "Inténtalo de nuevo más tarde", errorRateLimit: "Límite de solicitudes excedido. Lo intentaremos de nuevo más tarde.", attribution: "Datos de The Space Devs", weather: "Clima", holdReason: "Razón de espera: ", failReason: "Razón de fallo: ", weatherConcern: "Alerta del clima: ", metaUpdatedLessMin: "Actualizado <1m", metaUpdatedMin: "Actualizado hace {min}m", metaCalls: "{use}/{lim} llamadas", metaRefreshing: "Actualizando...", metaNextMin: "Siguiente en {min}m", metaNextSoon: "Siguiente: pronto", boosterCatch: "Captura del propulsor", shipCatch: "Captura de la nave", catchPlanned: "Captura prevista", catchSuccess: "Captura exitosa", catchFailed: "Captura fallida", catchAwaiting: "Esperando resultado de la captura" },
+                nl: { loading: "Laden...", days: "DAGEN", hours: "UUR", mins: "MIN", secs: "SEC", upcoming: "Aankomende Lancering", recent: "Recente lancering", statusReady: "Klaar voor Lancering", statusTbd: "Nog te bepalen", statusSuccess: "Lancering Succesvol", statusTbc: "Nog te bevestigen", statusInFlight: "In de Vlucht", statusUnknown: "Onbekende Status", statusHold: "In de wacht", statusFailure: "Lancering Mislukt", statusPartialFailure: "Gedeeltelijk Mislukt", statusDeployed: "Lading Uitgezet", decadeOf: "Decennium van {year}", noneScheduled: "Geen Lancering Gepland", checkLater: "Kijk later nog eens", errorLoad: "Fout bij laden van gegevens", errorTry: "Probeer het later opnieuw", errorRateLimit: "Limiet overschreden. We proberen het later opnieuw.", attribution: "Gegevens via The Space Devs", weather: "Weer", holdReason: "Reden voor wacht: ", failReason: "Reden voor mislukking: ", weatherConcern: "Weerwaarschuwing: ", metaUpdatedLessMin: "Bijgewerkt <1m geleden", metaUpdatedMin: "Bijgewerkt {min}m geleden", metaCalls: "{use}/{lim} aanroepen", metaRefreshing: "Vernieuwen...", metaNextMin: "Volgende in {min}m", metaNextSoon: "Volgende: snel", boosterCatch: "Boostervangst", shipCatch: "Schipvangst", catchPlanned: "Vangst gepland", catchSuccess: "Vangst geslaagd", catchFailed: "Vangst mislukt", catchAwaiting: "Wachten op resultaat van vangst" }
             };
 
             var t = i18n[langCode] || i18n['en'];
@@ -208,7 +209,7 @@
                 } ;
             }
 
-            var WIDGET_VERSION = '1.0.18';
+            var WIDGET_VERSION = '1.1.0';
             /* Scope the manual-selection key to this widget's configuration so differently-configured widgets on the same origin do not steal each other's selection; identically-configured widgets intentionally share it (and the launch cache) */
             var SELECTED_LAUNCH_KEY = 'space_selected_launch_id_' + langCode + '_' + ALLOWED_ROCKETS.join('-') + '_' + MAX_DAYS;
             /* Before 1.0.14 the selection lived under a single unscoped key. Nothing reads or writes it any more, so drop it once rather than leave it in every visitor's browser profile forever */
@@ -224,7 +225,10 @@
 
             var matchedLaunches = [];
             var currentSelectedIndex = 0;
-            var defaultSelectedIndex = 0;
+            /* A visitor's own pick pauses automatic switching */
+            var isManualSelection = false;
+            var latestData = null;
+            var shownAsPast = false;
             var targetDate;
             var isHold = false;
             var isFetching = false;
@@ -303,6 +307,7 @@
                     }
                     if (matchedLaunches.length > 1) {
                         currentSelectedIndex = (currentSelectedIndex - 1 + matchedLaunches.length) % matchedLaunches.length;
+                        isManualSelection = true;
                         try {
                             localStorage.setItem(SELECTED_LAUNCH_KEY, matchedLaunches[currentSelectedIndex].id);
                         } catch (ex) {}
@@ -317,10 +322,9 @@
                         e.preventDefault();
                     }
                     if (matchedLaunches.length > 1) {
-                        currentSelectedIndex = defaultSelectedIndex;
-                        try {
-                            localStorage.setItem(SELECTED_LAUNCH_KEY, matchedLaunches[currentSelectedIndex].id);
-                        } catch (ex) {}
+                        currentSelectedIndex = pickDefaultIndex(new Date().getTime() );
+                        isManualSelection = false;
+                        clearStoredSelection();
                         showLaunch(currentSelectedIndex);
                     }
                 } ;
@@ -333,6 +337,7 @@
                     }
                     if (matchedLaunches.length > 1) {
                         currentSelectedIndex = (currentSelectedIndex + 1) % matchedLaunches.length;
+                        isManualSelection = true;
                         try {
                             localStorage.setItem(SELECTED_LAUNCH_KEY, matchedLaunches[currentSelectedIndex].id);
                         } catch (ex) {}
@@ -621,6 +626,272 @@
                 } catch (e) {}
             }
 
+            /* For Starship, a return to launch site is always a tower catch */
+            var LANDING_TYPE_RTLS = 2;
+            /* 19=Stage 1 Landing, 269=Starship Catch, 98=Starship Landing */
+            var CATCH_EVENT_IDS = { booster: [19], ship: [269, 98] };
+            /* Launch statuses that still allow a catch without a result */
+            var CATCH_LIVE_STATUS = { 1: true, 3: true, 6: true, 7: true, 9: true };
+            var FLOWN_STATUS = { 3: true, 4: true, 6: true, 7: true, 9: true };
+            var LAUNCH_ID_RE = /^[0-9a-f-]{36}$/i;
+            var CATCH_WINDOW = 48 * 3600000;
+            var CATCH_RETRY_DELAY = 600000;
+            var RECENT_WINDOW = 30 * 60 * 1000;
+            var catchRecords = {};
+            var lastCatchAttempt = 0;
+
+            /* Timeline offsets look like P0D, PT22H32M9S or -PT50M */
+            function parseDuration(value) {
+                var m = (typeof value === 'string') ? value.match(/^(-?)P(?:(\d+)D)?(?:T(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)(?:\.\d+)?S)?)?$/) : null;
+                if (!m) {
+                    return null;
+                }
+                var secs = Number(m[2] || 0) * 86400 + Number(m[3] || 0) * 3600 + Number(m[4] || 0) * 60 + Number(m[5] || 0);
+                return m[1] ? -secs : secs;
+            }
+
+            function findEventOffset(timeline, eventIds) {
+                for (var ei = 0; ei < eventIds.length; ei++) {
+                    for (var ti = timeline.length - 1; ti >= 0; ti--) {
+                        var item = timeline[ti];
+                        if (isObject(item) && isObject(item.type) && item.type.id === eventIds[ei]) {
+                            return parseDuration(item.relative_time);
+                        }
+                    }
+                }
+                return null;
+            }
+
+            function nameOf(value) {
+                return (isObject(value) && value.name) ? String(value.name) : '';
+            }
+
+            function readCatch(kind, stages, timeline) {
+                var stage = Array.isArray(stages) ? stages[0] : stages;
+                var landing = isObject(stage) ? stage.landing : null;
+                if (!isObject(landing) || landing.attempt !== true || !isObject(landing.type) || landing.type.id !== LANDING_TYPE_RTLS) {
+                    return null;
+                }
+                var offset = findEventOffset(timeline, CATCH_EVENT_IDS[kind]);
+                if (offset === null) {
+                    return null;
+                }
+                var site = isObject(landing.landing_location) ? landing.landing_location : {};
+                return { kind: kind, offset: offset, success: landing.success, site: nameOf(site), location: nameOf(site.location) };
+            }
+
+            /* Keeps the launch: the API may delist it before the ship is back */
+            function toCatchRecord(detail) {
+                var rocket = isObject(detail.rocket) ? detail.rocket : {};
+                var timeline = Array.isArray(detail.timeline) ? detail.timeline : [];
+                return {
+                    ts: new Date().getTime(),
+                    launch: {
+                        id: detail.id,
+                        name: detail.name,
+                        slug: detail.slug,
+                        net: detail.net,
+                        net_precision: detail.net_precision,
+                        status: detail.status,
+                        image: isObject(detail.image) ? { thumbnail_url: detail.image.thumbnail_url, image_url: detail.image.image_url } : null,
+                        launch_service_provider: { name: nameOf(detail.launch_service_provider) },
+                        rocket: { configuration: isObject(rocket.configuration) ? { name: rocket.configuration.name, families: rocket.configuration.families } : null }
+                    },
+                    catches: [readCatch('booster', rocket.launcher_stage, timeline), readCatch('ship', rocket.spacecraft_stage, timeline)].filter(isObject)
+                };
+            }
+
+            function isValidCatch(c) {
+                return isObject(c) && (c.kind === 'booster' || c.kind === 'ship') && typeof c.offset === 'number' && isFinite(c.offset);
+            }
+
+            /* Memory keeps the catches working when storage is blocked */
+            function loadCatchRecords() {
+                var parsed = null;
+                try {
+                    parsed = JSON.parse(localStorage.getItem(CATCH_KEY) );
+                } catch (e) {}
+                if (!Array.isArray(parsed) ) {
+                    return;
+                }
+                var now = new Date().getTime();
+                for (var pi = 0; pi < parsed.length; pi++) {
+                    var rec = parsed[pi];
+                    if (!isObject(rec) || !isObject(rec.launch) || typeof rec.launch.id !== 'string' || !Array.isArray(rec.catches) ) {
+                        continue;
+                    }
+                    var ts = toNonNegNumber(rec.ts, 0);
+                    ts = ts > now ? 0 : ts;
+                    var known = catchRecords[rec.launch.id];
+                    if (!known || known.ts < ts) {
+                        catchRecords[rec.launch.id] = { ts: ts, launch: rec.launch, catches: rec.catches.filter(isValidCatch) };
+                    }
+                }
+            }
+
+            function saveCatchRecord(record) {
+                loadCatchRecords();
+                catchRecords[record.launch.id] = record;
+                var kept = [];
+                for (var id in catchRecords) {
+                    if (new Date(catchRecords[id].launch.net).getTime() > new Date().getTime() - CATCH_WINDOW) {
+                        kept.push(catchRecords[id]);
+                    } else {
+                        delete catchRecords[id];
+                    }
+                }
+                try {
+                    localStorage.setItem(CATCH_KEY, JSON.stringify(kept) );
+                } catch (e) {}
+            }
+
+            function rocketNames(launch) {
+                var config = (isObject(launch.rocket) && isObject(launch.rocket.configuration) ) ? launch.rocket.configuration : {};
+                return [nameOf(config)].concat((Array.isArray(config.families) ? config.families : []).map(nameOf) ).map(function(n) { return n.toLowerCase(); } );
+            }
+
+            function matchesRocket(launch, wanted) {
+                return rocketNames(launch).some(function(n) { return n.indexOf(wanted) !== -1; } );
+            }
+
+            function isAllowedRocket(launch) {
+                return ALLOWED_ROCKETS.length === 0 || ALLOWED_ROCKETS.some(function(allowed) { return matchesRocket(launch, allowed); } );
+            }
+
+            function isCatchResolved(c) {
+                return c.success === true || c.success === false;
+            }
+
+            /* Adds flights that left the upcoming list before their catch */
+            function withRecordedFlights(results) {
+                var ids = {};
+                results.forEach(function(l) { ids[l.id] = true; } );
+                var all = results.slice();
+                for (var id in catchRecords) {
+                    var launch = catchRecords[id].launch;
+                    if (!ids[id] && isObject(launch.status) && FLOWN_STATUS[launch.status.id]) {
+                        all.push(launch);
+                    }
+                }
+                return all;
+            }
+
+            /* Shaped like launches so sorting and navigation treat them alike */
+            function buildCatchEntries(results, now) {
+                var entries = [];
+                withRecordedFlights(results).forEach(function(launch) {
+                    var record = catchRecords[launch.id];
+                    var precisionId = isObject(launch.net_precision) ? launch.net_precision.id : null;
+                    if (!record || !isAllowedRocket(launch) || !(precisionId <= 2) ) {
+                        return;
+                    }
+                    var isLive = isObject(launch.status) && CATCH_LIVE_STATUS[launch.status.id] === true;
+                    record.catches.forEach(function(c) {
+                        var time = new Date(launch.net).getTime() + c.offset * 1000;
+                        if (!isFinite(time) || (!isLive && !isCatchResolved(c) ) || now - time >= 12 * 3600000 || time - now > MAX_DAYS * 86400000) {
+                            return;
+                        }
+                        entries.push({
+                            id: launch.id + '-' + c.kind + '-catch',
+                            catchKind: c.kind,
+                            catchSuccess: c.success,
+                            name: launch.name,
+                            slug: launch.slug,
+                            net: new Date(time).toISOString(),
+                            net_precision: { id: precisionId },
+                            image: launch.image,
+                            launch_service_provider: launch.launch_service_provider,
+                            pad: { name: c.site, location: { name: c.location } }
+                        } );
+                    } );
+                } );
+                return entries;
+            }
+
+            function getCatchStatusInfo(entry, now) {
+                if (entry.catchSuccess === true) {
+                    return { key: 'catchSuccess', color: 'green' };
+                }
+                if (entry.catchSuccess === false) {
+                    return { key: 'catchFailed', color: 'red' };
+                }
+                return { key: now >= new Date(entry.net).getTime() ? 'catchAwaiting' : 'catchPlanned', color: 'amber' };
+            }
+
+            /* Catches follow the launch time, so slips need no new record */
+            function getCatchRecordTTL(record, launchTime, now) {
+                if (now < launchTime || record.catches.length === 0) {
+                    return 6 * 3600000;
+                }
+                var open = record.catches.filter(function(c) { return !isCatchResolved(c); } );
+                if (open.length === 0) {
+                    return Infinity;
+                }
+                return open.some(function(c) { return now >= launchTime + c.offset * 1000; } ) ? CATCH_RETRY_DELAY : 1800000;
+            }
+
+            function findStaleCatchLaunch(results, now) {
+                return withRecordedFlights(results).filter(function(launch) {
+                    var launchTime = new Date(launch.net).getTime();
+                    if (!LAUNCH_ID_RE.test(launch.id) || !matchesRocket(launch, 'starship') || !isAllowedRocket(launch) || !(Math.abs(launchTime - now) < CATCH_WINDOW) ) {
+                        return false;
+                    }
+                    var record = catchRecords[launch.id];
+                    return !record || now - record.ts >= getCatchRecordTTL(record, launchTime, now);
+                } )[0];
+            }
+
+            /* Costs an extra request, so leave the last calls to the countdown */
+            function refreshCatches(data, throttle) {
+                var now = new Date().getTime();
+                if (!throttle || throttle.your_request_limit - throttle.current_use <= 4 || now - lastCatchAttempt < CATCH_RETRY_DELAY) {
+                    return;
+                }
+                loadCatchRecords();
+                var launch = findStaleCatchLaunch(Array.isArray(data.results) ? data.results.filter(isObject) : [], now);
+                if (!launch) {
+                    return;
+                }
+                lastCatchAttempt = now;
+                fetchWithTimeout(API_BASE + '/launches/' + encodeURIComponent(launch.id) + '/', { cache: 'no-store' }, 15000)
+                    .then(function(res) {
+                        if (!res.ok) throw new Error('API error');
+                        return res.json();
+                    } )
+                    .then(function(detail) {
+                        if (!isObject(detail) || detail.id !== launch.id) {
+                            return;
+                        }
+                        saveCatchRecord(toCatchRecord(detail) );
+                        if (!destroyed) {
+                            renderData(latestData);
+                        }
+                    } )
+                    .catch(function() {
+                        /* Known catches stay valid and a later refresh tries again */
+                    } );
+            }
+
+            /* Closest in time wins, so launches between catches get a turn */
+            function pickDefaultIndex(now) {
+                var past = -1;
+                var next = -1;
+                for (var i = 0; i < matchedLaunches.length; i++) {
+                    var time = new Date(matchedLaunches[i].net).getTime();
+                    if (time > now) {
+                        next = i;
+                        break;
+                    }
+                    if (now - time <= RECENT_WINDOW) {
+                        past = i;
+                    }
+                }
+                if (past === -1 || next === -1) {
+                    return Math.max(past, next, 0);
+                }
+                return now - new Date(matchedLaunches[past].net).getTime() <= new Date(matchedLaunches[next].net).getTime() - now ? past : next;
+            }
+
             function formatCoarseDate(netStr, precisionId) {
                 var date = new Date(netStr);
                 var year = date.getUTCFullYear();
@@ -892,6 +1163,7 @@
 
                         scheduleFetch(interval);
                         finishFetch();
+                        refreshCatches(data, throttleObj);
                     } )
                     .catch(function(e) {
                         if (destroyed) {
@@ -932,37 +1204,11 @@
 
             function renderData(data) {
                 var now = new Date().getTime();
+                latestData = data;
                 matchedLaunches = [];
                 if (data && data.results && data.results.length !== undefined) {
                     for (var i = 0; i < data.results.length; i++) {
                         var l = data.results[i];
-                        var r = '';
-                        var families = [];
-                        if (l.rocket && l.rocket.configuration) {
-                            r = (l.rocket.configuration.name || '').toLowerCase();
-                            if (l.rocket.configuration.families) {
-                                for (var k = 0; k < l.rocket.configuration.families.length; k++) {
-                                    families.push((l.rocket.configuration.families[k].name || '').toLowerCase());
-                                }
-                            }
-                        }
-
-                        var isAllowed = ALLOWED_ROCKETS.length === 0;
-                        for (var j = 0; j < ALLOWED_ROCKETS.length; j++) {
-                            var allowed = ALLOWED_ROCKETS[j];
-                            if (r.indexOf(allowed) !== -1) {
-                                isAllowed = true;
-                                break;
-                            }
-                            for (var k = 0; k < families.length; k++) {
-                                if (families[k].indexOf(allowed) !== -1) {
-                                    isAllowed = true;
-                                    break;
-                                }
-                            }
-                            if (isAllowed) break;
-                        }
-
                         var launchTime = new Date(l.net).getTime();
                         var daysAway = (launchTime - now) / (1000 * 60 * 60 * 24);
 
@@ -974,7 +1220,7 @@
                         }
                         var isSoon = daysAway <= MAX_DAYS;
 
-                        if (isAllowed && isFuture && isSoon) {
+                        if (isAllowedRocket(l) && isFuture && isSoon) {
                             matchedLaunches.push(l);
                             if (matchedLaunches.length === 5) {
                                 break;
@@ -983,36 +1229,27 @@
                     }
                 }
 
+                loadCatchRecords();
+                matchedLaunches = matchedLaunches.concat(buildCatchEntries(data && Array.isArray(data.results) ? data.results : [], now) ).sort(function(a, b) {
+                    return new Date(a.net).getTime() - new Date(b.net).getTime();
+                } );
+
                 var storedLaunchId = null;
                 try {
                     storedLaunchId = localStorage.getItem(SELECTED_LAUNCH_KEY);
                 } catch (ex) {}
 
-                defaultSelectedIndex = 0;
-                if (matchedLaunches.length > 0) {
-                    var firstLaunchTime = new Date(matchedLaunches[0].net).getTime();
-                    if (now >= firstLaunchTime) {
-                        var age = now - firstLaunchTime;
-                        if (age > 30 * 60 * 1000) {
-                            for (var i = 0; i < matchedLaunches.length; i++) {
-                                if (new Date(matchedLaunches[i].net).getTime() > now) {
-                                    defaultSelectedIndex = i;
-                                    break;
-                                }
-                            }
-                        }
-                    }
-                }
-
-                currentSelectedIndex = defaultSelectedIndex;
+                currentSelectedIndex = pickDefaultIndex(now);
+                isManualSelection = false;
                 if (storedLaunchId && matchedLaunches.length > 0) {
                     var storedFound = false;
                     for (var idx = 0; idx < matchedLaunches.length; idx++) {
                         if (matchedLaunches[idx].id === storedLaunchId) {
                             storedFound = true;
                             var lTime = new Date(matchedLaunches[idx].net).getTime();
-                            if (lTime > now || (now - lTime) <= 30 * 60 * 1000) {
+                            if (lTime > now || (now - lTime) <= RECENT_WINDOW) {
                                 currentSelectedIndex = idx;
+                                isManualSelection = true;
                             } else {
                                 clearStoredSelection();
                             }
@@ -1035,11 +1272,16 @@
                     var precisionId = (launch.net_precision && launch.net_precision.id) || 5;
                     var isPrecise = (precisionId <= 6);
                     var rawStatus = (launch.status && launch.status.name) ? launch.status.name : '';
-                    var statusInfo = getStatusInfo(launch.status);
+                    var statusInfo = launch.catchKind ? getCatchStatusInfo(launch, now) : getStatusInfo(launch.status);
                     isHold = statusInfo.isHold === true;
                     var launchTime = new Date(launch.net).getTime();
                     var isRecent = isPrecise && (now >= launchTime) && !isHold;
-                    titleEl.textContent = isRecent ? t.recent : t.upcoming;
+                    shownAsPast = isRecent;
+                    if (launch.catchKind) {
+                        titleEl.textContent = launch.catchKind === 'ship' ? t.shipCatch : t.boosterCatch;
+                    } else {
+                        titleEl.textContent = isRecent ? t.recent : t.upcoming;
+                    }
 
                     nameEl.textContent = launch.name;
                     if (launch.slug && typeof launch.slug === 'string') {
@@ -1195,6 +1437,13 @@
             function updateTimer() {
                 var now = new Date().getTime();
                 var dist = targetDate - now;
+                /* The next refresh can be minutes away, so redraw on the event */
+                var wantedIndex = isManualSelection ? currentSelectedIndex : pickDefaultIndex(now);
+                if (wantedIndex !== currentSelectedIndex || (dist < 0 && !isHold && !shownAsPast) ) {
+                    currentSelectedIndex = wantedIndex;
+                    showLaunch(wantedIndex);
+                    return;
+                }
                 if (isHold && dist < 0) {
                     dist = 0;
                 }

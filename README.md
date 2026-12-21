@@ -20,6 +20,7 @@ Embed upcoming heavy-lift rocket launches directly into your forum or website. A
 - **Multi-Language Support**: Fully translated interface and launch statuses in English (`en`), French (`fr`), Italian (`it`), German (`de`), Spanish (`es`), and Dutch (`nl`) (dynamic API-provided metadata like hold reasons and pad locations remains in English). English is the default.
 - **BBCode Compatible**: Built entirely with inline styles and ES5 Javascript to bypass strict forum sanitizers and `[html]` tags.
 - **Detailed Launch Metadata**: Displays launch status badges (e.g. *Go for Launch*, *TBD*, *Successful*, *On Hold*, *Postponed*, *Cancelled*), launch service provider, launch pad location, and weather launch probability (%).
+- **Starship Catches**: Separate countdowns for the booster and ship tower catches, placed by time among the other launches.
 - **Hold & Failure Alerts**: Dynamic warning alerts integrated directly into the widget to show critical launch updates like **Hold Reason**, **Failure Reason**, and **Weather Concerns** based on API updates.
 - **Smart Logic**: Automatically displays a fallback message if there isn't a launch scheduled within the configured time window (default: 7 days, configurable via `data-days`).
 - **Offline & Rate-Limit Resilient**: Caches launch data in `localStorage`. If the API hits rate limits (HTTP 429) or goes offline, the widget gracefully falls back to the cached data to keep the countdown ticking seamlessly.
@@ -58,10 +59,11 @@ The widget uses smart logic to determine which launch to highlight, how to displ
 | **Go for Launch / Launch Pending** | `T-` Countdown (ticking) | Visible until NET (scheduled launch time). | Active countdown of days, hours, minutes, and seconds. Badge displays status and weather probability if available. |
 | **In Flight / Launch in Flight** | `T+` Count-up (ticking) | Visible up to **12 hours** after liftoff. | Count-up timer with green `T+` badge that pulses on even seconds. |
 | **On Hold** | `T- 00:00:00:00` (frozen) | Visible up to **60 minutes** past NET (unless resumed or scrubbed). | Frozen at zero. Displays an amber `T-` badge and shows a red warning alert box detailing the `holdReason`. |
+| **Starship Catch** <br>*(booster and ship)* | `T-` Countdown, then `T+` Count-up | Only when a return to the launch site is planned. Visible up to **12 hours** after the catch time. | Listed as its own entry. Badge displays *Catch Planned*, *Awaiting Catch Result*, *Caught* or *Catch Failed*. |
 | **Coarse Date** <br>*(TBD, Month, Quarter, Year)* | Static Date Text | Until updated with precise time or past scheduling window. | Hides the ticking timer and shows localized coarse date text (e.g. `"Q3 2026"`, `"Nov 2026"`). |
 | **No upcoming launch** | None | Shown when no launch matches the rocket criteria within the configured time window. | Shows fallback message: `"No Launch Scheduled. Check back later."` |
 
-*Note: If the active launch has passed its scheduled time (NET) by more than **30 minutes**, the widget automatically switches its default focus to the next upcoming future launch (though users can still navigate back to past/ongoing launches using the control buttons).*
+*Note: By default the widget focuses on the launch or catch closest in time. Something that just happened stays in focus for at most **30 minutes**, or less when the next event is nearer. Users can still navigate to any entry with the control buttons, and the home button returns to automatic focus.*
 
 #### Dynamic Cache & API Refresh Rates (TTL)
 
@@ -74,6 +76,7 @@ To prevent hitting the API request throttle, the widget caches data in `localSto
 | **API Quota Healthy** <br>*(>3 requests remaining)* | `< 5 mins` to NET <br> `< 1 hour` to NET <br> `< 6 hours` to NET <br> `< 24 hours` to NET <br> Default / Fallback | **2 minutes** <br> **5 minutes** <br> **10 minutes** <br> **15 minutes** *(also for coarse launches)* <br> **30 minutes** |
 | **API Quota Low** <br>*(1-3 requests remaining)* | `< 30 mins` to NET <br> `< 2 hours` to NET <br> `< 12 hours` to NET <br> Default / Fallback | **5 minutes** <br> **10 minutes** <br> **20 minutes** <br> **30 minutes** |
 | **API Quota Depleted** <br>*(0 requests remaining)* | Any time | **10 minutes** |
+| **Starship Landing Data** <br>*(1 extra request, only with >4 remaining)* | Before liftoff <br> In flight <br> Catch time passed, no result yet | **6 hours** <br> **30 minutes** <br> **10 minutes** |
 | **Throttled (HTTP 429)** | Any time | Waits until the throttle period resets (+5 seconds safety margin) |
 
 ## 🤝 How to Contribute
