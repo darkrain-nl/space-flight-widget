@@ -642,11 +642,11 @@
 
             /* Timeline offsets look like P0D, PT22H32M9S or -PT50M */
             function parseDuration(value) {
-                var m = (typeof value === 'string') ? value.match(/^(-?)P(?:(\d+)D)?(?:T(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)(?:\.\d+)?S)?)?$/) : null;
+                var m = (typeof value === 'string') ? value.match(/^(-?)P(\d+D)?T?(\d+H)?(\d+M)?(\d+[.\d]*S)?$/) : null;
                 if (!m) {
                     return null;
                 }
-                var secs = Number(m[2] || 0) * 86400 + Number(m[3] || 0) * 3600 + Number(m[4] || 0) * 60 + Number(m[5] || 0);
+                var secs = parseInt(m[2] || 0, 10) * 86400 + parseInt(m[3] || 0, 10) * 3600 + parseInt(m[4] || 0, 10) * 60 + parseInt(m[5] || 0, 10);
                 return m[1] ? -secs : secs;
             }
 
