@@ -554,6 +554,12 @@
                             <td>Timer is frozen at zero. Displays an amber badge and shows a red warning alert detailing the hold reason.</td>
                         </tr>
                         <tr>
+                            <td><strong>Starship Catch</strong><br><small style="color: #64748b;">(booster and ship)</small></td>
+                            <td><span class="help-badge help-badge-go">T- Countdown</span><br><span class="help-badge help-badge-flight">T+ Count-up</span></td>
+                            <td>Only when a tower catch is planned. Visible up to <strong>12 hours</strong> after the catch time</td>
+                            <td>Listed as its own entry, sorted by time among the launches. The badge shows <em>Catch Planned</em>, <em>Awaiting Catch Result</em>, <em>Caught</em> or <em>Catch Failed</em>.</td>
+                        </tr>
+                        <tr>
                             <td><strong>Coarse Date</strong></td>
                             <td><span class="help-badge help-badge-coarse">Static Date Text</span></td>
                             <td>Until updated with precise time</td>
@@ -570,7 +576,7 @@
             </div>
             
             <div style="font-size: 0.8rem; color: #64748b; line-height: 1.45; font-style: italic; padding-left: 0.5rem; border-left: 3px solid #cbd5e1;">
-                *Note: If the active launch has passed its scheduled time (NET) by more than 30 minutes, the widget automatically switches focus to the next upcoming launch. Users can still navigate back using the pagination controls.
+                *Note: The widget focuses on the launch or catch closest in time. Something that just happened stays in focus for at most 30 minutes, or less when the next event is nearer. Users can still navigate to any entry using the pagination controls, and the home button returns to automatic focus.
             </div>
         </div>
 
@@ -624,6 +630,11 @@
                             <td><strong>Quota Depleted</strong> <small style="color: #ef4444;">(0 left)</small></td>
                             <td>Any time</td>
                             <td><strong>10 minutes</strong></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Starship Landing Data</strong><br><small style="color: #64748b;">(1 extra request, only with &gt;4 remaining)</small></td>
+                            <td>Before liftoff<br>In flight<br>Catch time passed, no result yet</td>
+                            <td><strong>6 hours</strong><br><strong>30 minutes</strong><br><strong>10 minutes</strong></td>
                         </tr>
                         <tr>
                             <td><strong>Throttled</strong> <small style="color: #ef4444;">(HTTP 429)</small></td>
